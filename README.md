@@ -19,9 +19,20 @@
   Powered by pure procedural geometry and boolean path math. No internet, no accounts, no AI APIs.
 </p>
 
-[Styles](#5-procedural-styles) · [How It Works](#how-it-works) · [Interface](#interface) · [Features](#features) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts)
+[Demo](#demo) · [Styles](#5-procedural-styles) · [How It Works](#how-it-works) · [Interface](#interface) · [Features](#features) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts)
 
 </div>
+
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%" /></p>
+
+<a id="demo"></a>
+## ◆ Live Demo
+
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="THXRN real-time demo: drawing a freehand stroke, instant Chrome Thorns transform, switching across all 5 styles, enabling Vertical Mirror, Vary seed randomization, and clean Stencil mode" width="100%" />
+  <br />
+  <sub><em>Recorded live in <strong>THXRN v1.15.0</strong> — freehand stroke → instant <strong>Chrome Thorns</strong> → switch all 5 styles → <strong>Vertical Mirror</strong> → <strong>Vary</strong> → clean <strong>Stencil</strong>.</em></sub>
+</p>
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%" /></p>
 

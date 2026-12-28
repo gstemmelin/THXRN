@@ -19,9 +19,20 @@
   Geometría procedural pura y operaciones booleanas. Sin internet, sin cuentas y sin APIs de IA.
 </p>
 
-[Estilos](#5-estilos-procedurales) · [Cómo funciona](#cómo-funciona) · [Interfaz](#interfaz) · [Funciones](#funciones) · [Cómo ejecutarlo](#cómo-ejecutarlo) · [Atajos](#atajos-de-teclado)
+[Demo](#demo) · [Estilos](#5-estilos-procedurales) · [Cómo funciona](#cómo-funciona) · [Interfaz](#interfaz) · [Funciones](#funciones) · [Cómo ejecutarlo](#cómo-ejecutarlo) · [Atajos](#atajos-de-teclado)
 
 </div>
+
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%" /></p>
+
+<a id="demo"></a>
+## ◆ Demo en vivo
+
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="Demo en vivo de THXRN: trazo a mano alzada, transformación instantánea en Espinas cromadas, cambio por los 5 estilos, espejo vertical, botón Variar y modo Plantilla limpia" width="100%" />
+  <br />
+  <sub><em>Grabado en vivo dentro de <strong>THXRN v1.15.0</strong> — trazo libre → <strong>Espinas cromadas</strong> al instante → los 5 estilos → <strong>Espejo vertical</strong> → <strong>Variar</strong> → <strong>Plantilla</strong> limpia.</em></sub>
+</p>
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%" /></p>
 
