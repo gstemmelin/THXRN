@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Electron build artifacts & portable binaries (attach release/THXRN.exe to GitHub Releases instead)
+release/
+dist/
+
+# Generated previews, scratch plates & promo video projects/renders
+preview/
+out/
+docs/.plates/
+promo/
+promo-scarlxrd/
+
+# User projects (uncomment if you want to commit sample .sigil files)
+# *.sigil
+
+# Logs & temp files
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

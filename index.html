@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
+  <title>THXRN v1.15</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="src/styles/app.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Custom frameless title strip matched with native Windows caption overlay -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <img class="titlebar-logo" src="assets/icon.png" width="16" height="16" alt="" aria-hidden="true">
+        <span id="win-title">THXRN v1.15 · untitled.sigil</span>
+      </div>
+      <div class="titlebar-actions">
+        <button class="chrome-icon-btn" id="btn-settings" data-i18n-title="tipSettings" title="Settings (Language &amp; Preferences)" aria-label="Settings"></button>
+        <button class="chrome-icon-btn" id="btn-theme-toggle" title="Switch to light theme" aria-label="Toggle theme"></button>
+      </div>
+    </header>
+
+    <!-- Studio top menu bar -->
+    <nav class="menubar" aria-label="Main menu">
+      <div class="menu-wrap">
+        <button class="menu-trigger" data-menu="file" data-i18n="menuFile" aria-haspopup="menu" aria-expanded="false">File</button>
+        <div class="menu-popup" role="menu" data-popup="file" hidden>
+          <button role="menuitem" data-action="new"><span data-i18n="actNew">New project</span><kbd>Ctrl+N</kbd></button>
+          <button role="menuitem" data-action="open"><span data-i18n="actOpen">Open project…</span><kbd>Ctrl+O</kbd></button>
+          <button role="menuitem" data-action="save"><span data-i18n="actSave">Save</span><kbd>Ctrl+S</kbd></button>
+          <button role="menuitem" data-action="save-as"><span data-i18n="actSaveAs">Save as…</span><kbd>Ctrl+Shift+S</kbd></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="export-png"><span data-i18n="actExportPng">Export PNG…</span></button>
+          <button role="menuitem" data-action="export-svg"><span data-i18n="actExportSvg">Export SVG…</span></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-trigger" data-menu="edit" data-i18n="menuEdit" aria-haspopup="menu" aria-expanded="false">Edit</button>
+        <div class="menu-popup" role="menu" data-popup="edit" hidden>
+          <button role="menuitem" data-action="undo"><span data-i18n="actUndo">Undo</span><kbd>Ctrl+Z</kbd></button>
+          <button role="menuitem" data-action="redo"><span data-i18n="actRedo">Redo</span><kbd>Ctrl+Y</kbd></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="vary"><span data-i18n="actVary">Vary design</span><kbd>V</kbd></button>
+          <button role="menuitem" data-action="transform"><span data-i18n="actTransform">Transform layer</span><kbd>T</kbd></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="clear-layer"><span data-i18n="actClearLayer">Clear active layer</span></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="open-settings"><span data-i18n="actOpenSettings">Settings…</span></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-trigger" data-menu="canvas" data-i18n="menuCanvas" aria-haspopup="menu" aria-expanded="false">Canvas</button>
+        <div class="menu-popup" role="menu" data-popup="canvas" hidden>
+          <button role="menuitem" data-action="res-1200x900"><span data-i18n="actRes1200x900">1200 × 900 (4:3)</span></button>
+          <button role="menuitem" data-action="res-1080x1080"><span data-i18n="actRes1080x1080">1080 × 1080 (1:1 Square)</span></button>
+          <button role="menuitem" data-action="res-1080x1920"><span data-i18n="actRes1080x1920">1080 × 1920 (9:16 Vertical)</span></button>
+          <button role="menuitem" data-action="res-1920x1080"><span data-i18n="actRes1920x1080">1920 × 1080 (16:9 HD)</span></button>
+          <button role="menuitem" data-action="res-2560x1440"><span data-i18n="actRes2560x1440">2560 × 1440 (2K QHD)</span></button>
+          <button role="menuitem" data-action="res-3840x2160"><span data-i18n="actRes3840x2160">3840 × 2160 (4K UHD)</span></button>
+          <button role="menuitem" data-action="res-2480x3508"><span data-i18n="actRes2480x3508">2480 × 3508 (A4 300 dpi)</span></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="color-default"><span data-i18n="actColorDefault">Dark background (B&amp;W)</span></button>
+          <button role="menuitem" data-action="color-stencil"><span data-i18n="actColorStencil">Clean stencil (Black/White)</span></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-trigger" data-menu="symmetry" data-i18n="menuSymmetry" aria-haspopup="menu" aria-expanded="false">Symmetry</button>
+        <div class="menu-popup" role="menu" data-popup="symmetry" hidden>
+          <button role="menuitem" data-action="sym-none"><span data-i18n="actSymNone">No symmetry</span></button>
+          <button role="menuitem" data-action="sym-vertical"><span data-i18n="actSymVertical">Vertical mirror (V)</span></button>
+          <button role="menuitem" data-action="sym-horizontal"><span data-i18n="actSymHorizontal">Horizontal mirror (H)</span></button>
+          <button role="menuitem" data-action="sym-quad"><span data-i18n="actSymQuad">Quad mirror (4)</span></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="sym-radial-4"><span data-i18n="actSymRadial4">Radial ×4</span></button>
+          <button role="menuitem" data-action="sym-radial-6"><span data-i18n="actSymRadial6">Radial ×6</span></button>
+          <button role="menuitem" data-action="sym-radial-8"><span data-i18n="actSymRadial8">Radial ×8</span></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-trigger" data-menu="image" data-i18n="menuImage" aria-haspopup="menu" aria-expanded="false">Image</button>
+        <div class="menu-popup" role="menu" data-popup="image" hidden>
+          <button role="menuitem" data-action="trace-img"><span data-i18n="actTraceImg">Add tracing image…</span></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="open-image-card"><span data-i18n="actOpenImageCard">Show Image &amp; Export</span></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-trigger" data-menu="view" data-i18n="menuView" aria-haspopup="menu" aria-expanded="false">View</button>
+        <div class="menu-popup" role="menu" data-popup="view" hidden>
+          <button role="menuitem" data-action="toggle-grid"><span data-i18n="actToggleGrid">Guide grid</span><kbd>G</kbd></button>
+          <button role="menuitem" data-action="toggle-sketch"><span data-i18n="actToggleSketch">Show original sketch</span><kbd>H</kbd></button>
+          <button role="menuitem" data-action="toggle-panel"><span data-i18n="actTogglePanel">Show/hide panels</span><kbd>Tab</kbd></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="swap-tool-side"><span data-i18n="actSwapTools">Move toolbar left/right</span></button>
+          <button role="menuitem" data-action="reset-layout"><span data-i18n="actResetLayout">Reset panel layout</span></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="zoom-in"><span data-i18n="actZoomIn">Zoom in</span><kbd>+</kbd></button>
+          <button role="menuitem" data-action="zoom-out"><span data-i18n="actZoomOut">Zoom out</span><kbd>-</kbd></button>
+          <button role="menuitem" data-action="zoom-fit"><span data-i18n="actZoomFit">Fit canvas</span><kbd>0</kbd></button>
+          <div class="menu-sep"></div>
+          <button role="menuitem" data-action="toggle-theme"><span data-i18n="actToggleTheme">Toggle dark/light theme</span></button>
+          <button role="menuitem" data-action="open-settings"><span data-i18n="actOpenSettings">Settings…</span></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-trigger" data-menu="help" data-i18n="menuHelp" aria-haspopup="menu" aria-expanded="false">Help</button>
+        <div class="menu-popup" role="menu" data-popup="help" hidden>
+          <button role="menuitem" data-action="show-help"><span data-i18n="actShowHelp">Shortcuts &amp; quick guide</span></button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Full-bleed workspace with floating tool dock & two draggable side card zones -->
+    <main class="workspace" id="viewport">
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas id="main-canvas" role="img" aria-label="Cybersigilism vector drawing canvas"></canvas>
+      </div>
+
+      <!-- Floating Vertical Tool Dock -->
+      <aside class="tool-dock" id="tool-dock" aria-label="Drawing tools">
+        <button class="dock-btn is-active" data-tool="free" data-i18n-title="tipFree" title="Freehand brush (B)" aria-label="Brush" aria-pressed="true">
+          <span class="dock-ico" data-ico="free"></span>
+          <span class="dock-lbl" data-i18n="toolFree">Brush</span>
+        </button>
+        <button class="dock-btn" data-tool="line" data-i18n-title="tipLine" title="Straight line (L)" aria-label="Line" aria-pressed="false">
+          <span class="dock-ico" data-ico="line"></span>
+          <span class="dock-lbl" data-i18n="toolLine">Line</span>
+        </button>
+        <button class="dock-btn" data-tool="curve" data-i18n-title="tipCurve" title="2-step curve (C)" aria-label="Curve" aria-pressed="false">
+          <span class="dock-ico" data-ico="curve"></span>
+          <span class="dock-lbl" data-i18n="toolCurve">Curve</span>
+        </button>
+        <button class="dock-btn" data-tool="eraser" data-i18n-title="tipEraser" title="Erase strokes (E)" aria-label="Eraser" aria-pressed="false">
+          <span class="dock-ico" data-ico="eraser"></span>
+          <span class="dock-lbl" data-i18n="toolEraser">Eraser</span>
+        </button>
+        <button class="dock-btn" data-tool="transform" data-i18n-title="tipMove" title="Move, scale &amp; rotate layer (T / Ctrl+T)" aria-label="Move" aria-pressed="false">
+          <span class="dock-ico" data-ico="transform"></span>
+          <span class="dock-lbl" data-i18n="toolMove">Move</span>
+        </button>
+
+        <div class="dock-sep"></div>
+
+        <button class="dock-btn" id="btn-sym-dock" data-i18n-title="tipSym" title="Quick symmetry mode" aria-label="Symmetry" aria-expanded="false">
+          <span class="dock-ico" data-ico="symmetry"></span>
+          <span class="dock-lbl" data-i18n="toolSym">Mirror</span>
+        </button>
+        <button class="dock-btn is-toggle-on" id="btn-grid-toggle" data-i18n-title="tipGrid" title="Toggle guide grid (G)" aria-label="Grid" aria-pressed="true">
+          <span class="dock-ico" data-ico="grid"></span>
+          <span class="dock-lbl" data-i18n="toolGrid">Grid</span>
+        </button>
+        <button class="dock-btn" id="btn-sketch-toggle" data-i18n-title="tipSketch" title="Show/hide original sketch (H)" aria-label="Sketch" aria-pressed="false">
+          <span class="dock-ico" data-ico="eye"></span>
+          <span class="dock-lbl" data-i18n="toolSketch">Sketch</span>
+        </button>
+
+        <div class="dock-sep"></div>
+
+        <div class="dock-mini-row">
+          <button class="dock-mini" id="btn-undo" data-i18n-title="tipUndo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled></button>
+          <button class="dock-mini" id="btn-redo" data-i18n-title="tipRedo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled></button>
+        </div>
+        <div class="dock-mini-row">
+          <button class="dock-mini" id="btn-zoom-fit" data-i18n-title="tipFit" title="Fit canvas (0)" aria-label="Fit canvas"></button>
+          <button class="dock-mini" id="btn-clear" data-i18n-title="tipClear" title="Clear active layer" aria-label="Clear active layer"></button>
+        </div>
+      </aside>
+
+      <!-- Symmetry quick popover attached to tool dock -->
+      <div class="sym-popover" id="sym-popover" hidden role="menu" aria-label="Symmetry modes">
+        <button data-sym="none" data-i18n="symNoneShort">None</button>
+        <button data-sym="vertical" data-i18n="symVertical">Vertical mirror</button>
+        <button data-sym="horizontal" data-i18n="symHorizontal">Horizontal mirror</button>
+        <button data-sym="quad" data-i18n="symQuad">Quad (4-way)</button>
+        <button data-sym="radial-4" data-i18n="symRadial4">Radial ×4</button>
+        <button data-sym="radial-6" data-i18n="symRadial6">Radial ×6</button>
+        <button data-sym="radial-8" data-i18n="symRadial8">Radial ×8</button>
+      </div>
+
+      <!-- Photoshop-style floating Transform options bar -->
+      <div class="transform-bar" id="transform-bar" hidden role="toolbar" aria-label="Layer transform controls">
+        <span class="tb-name" id="tb-layer-name">Layer</span>
+        <span class="tb-sep"></span>
+        <label class="tb-field" for="tb-scale">
+          <span data-i18n="tfScale">Scale</span>
+          <input type="number" id="tb-scale" min="5" max="600" step="1" value="100">
+          <span>%</span>
+        </label>
+        <label class="tb-field" for="tb-rot">
+          <span data-i18n="tfAngle">Angle</span>
+          <input type="number" id="tb-rot" min="-360" max="360" step="1" value="0">
+          <span>°</span>
+        </label>
+        <span class="tb-sep"></span>
+        <button class="tb-icon" id="tb-flip-h" data-i18n-title="tfFlipH" title="Flip horizontally" aria-label="Flip horizontally"></button>
+        <button class="tb-icon" id="tb-flip-v" data-i18n-title="tfFlipV" title="Flip vertically" aria-label="Flip vertically"></button>
+        <button class="tb-icon" id="tb-reset" data-i18n-title="tfReset" title="Reset transform" aria-label="Reset transform"></button>
+        <span class="tb-hint" data-i18n="tfHint">Shift: free / 15°</span>
+        <button class="tb-done" id="tb-done" data-i18n="tfDone">Done</button>
+      </div>
+
+      <!-- Photoshop-style right-click Transform context menu -->
+      <div class="menu-popup xform-menu" id="xform-menu" role="menu" aria-label="Transform options" hidden>
+        <div class="xform-menu-head" id="xform-menu-title">Transform</div>
+        <button role="menuitem" data-xform="rot-180"><span data-i18n="tfCtxRot180">Rotate 180°</span><kbd>180°</kbd></button>
+        <button role="menuitem" data-xform="rot-90-cw"><span data-i18n="tfCtxRot90CW">Rotate 90° Clockwise</span><kbd>+90°</kbd></button>
+        <button role="menuitem" data-xform="rot-90-ccw"><span data-i18n="tfCtxRot90CCW">Rotate 90° Counter-Clockwise</span><kbd>-90°</kbd></button>
+        <div class="menu-sep"></div>
+        <button role="menuitem" data-xform="flip-h"><span data-i18n="tfCtxFlipH">Flip Horizontal</span></button>
+        <button role="menuitem" data-xform="flip-v"><span data-i18n="tfCtxFlipV">Flip Vertical</span></button>
+        <div class="menu-sep"></div>
+        <button role="menuitem" data-xform="center"><span data-i18n="tfCtxCenter">Center on Canvas</span></button>
+        <button role="menuitem" data-xform="fit"><span data-i18n="tfCtxFit">Fit to Canvas</span></button>
+        <button role="menuitem" data-xform="dup"><span data-i18n="tfCtxDup">Duplicate Layer</span></button>
+        <div class="menu-sep"></div>
+        <button role="menuitem" data-xform="reset"><span data-i18n="tfCtxReset">Reset Transform</span></button>
+        <div class="menu-sep"></div>
+        <button role="menuitem" data-xform="done"><span data-i18n="tfCtxDone">Done Transforming</span><kbd>Esc</kbd></button>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="empty-hint" id="empty-hint">
+        <span class="hint-title" data-i18n="hintTitle">Draw a stroke on the canvas</span>
+        <span class="hint-sub" data-i18n="hintSub">Mouse, tablet or tracing image · Filigree, Thorns, Silk Web, Eclipse &amp; Plume</span>
+      </div>
+
+      <!-- Draggable Dock Zones: Left & Right -->
+      <aside class="dock-zone is-empty" id="dock-left" data-zone="left" aria-label="Left docked panels"></aside>
+
+      <aside class="dock-zone" id="dock-right" data-zone="right" aria-label="Right docked panels">
+        <!-- DEFAULT TOP: Style & Settings -->
+        <section class="studio-card" data-card="style">
+          <div class="card-head" data-i18n-title="dragCardTip" title="Drag to reorder or dock on the opposite side">
+            <span class="card-drag-grip" data-ico="grip" aria-hidden="true"></span>
+            <button class="card-toggle" data-card-toggle="style" aria-expanded="true">
+              <span id="adjust-target-label">Style</span>
+            </button>
+            <div class="card-head-actions">
+              <button class="mini-btn" id="btn-vary" data-i18n-title="varyTip" title="Randomize design and sliders (V)">
+                <span class="btn-icon" id="icon-vary"></span>
+                <span data-i18n="vary">Vary</span>
+              </button>
+              <button class="card-chev" data-card-toggle="style" aria-label="Toggle Style panel"></button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="style-grid" id="style-grid" role="radiogroup" aria-label="Style selector"></div>
+
+            <div class="inline-pair">
+              <label class="swatch-field" for="quick-line-color" data-i18n-title="lineColorTip" title="Active layer stroke/line color">
+                <span data-i18n="lineColor">Line</span>
+                <input type="color" id="quick-line-color" value="#f6f8fb">
+              </label>
+              <label class="swatch-field" for="quick-bg-color" data-i18n-title="bgColorTip" title="Canvas background color">
+                <span data-i18n="bgColor">Canvas</span>
+                <input type="color" id="quick-bg-color" value="#000000">
+              </label>
+            </div>
+
+            <div class="select-row">
+              <label for="sym-select" data-i18n="symmetry">Symmetry</label>
+              <select id="sym-select">
+                <option value="none" data-i18n="symNone">No symmetry</option>
+                <option value="vertical" data-i18n="symVertical">Vertical mirror</option>
+                <option value="horizontal" data-i18n="symHorizontal">Horizontal mirror</option>
+                <option value="quad" data-i18n="symQuad">Quad (4-way)</option>
+                <option value="radial-4" data-i18n="symRadial4">Radial ×4</option>
+                <option value="radial-6" data-i18n="symRadial6">Radial ×6</option>
+                <option value="radial-8" data-i18n="symRadial8">Radial ×8</option>
+              </select>
+            </div>
+
+            <div class="overlap-row">
+              <span data-i18n="overlapLabel">Overlap</span>
+              <div class="seg-mini" id="overlap-seg" role="radiogroup" aria-label="Stroke overlap mode">
+                <button type="button" data-overlap="solid" class="is-active" data-i18n="overlapSolid" data-i18n-title="overlapSolidTip" title="Keep overlapping strokes the same solid color">Solid</button>
+                <button type="button" data-overlap="cutout" data-i18n="overlapCutout" data-i18n-title="overlapCutoutTip" title="Invert intersecting strokes as cutouts">Cutout</button>
+              </div>
+            </div>
+
+            <div class="slim-sliders">
+              <div class="slim-row">
+                <label for="param-density" data-i18n="density">Density</label>
+                <input type="range" id="param-density" min="0" max="100" step="1" value="62">
+                <output id="val-density" for="param-density">62</output>
+              </div>
+              <div class="slim-row">
+                <label for="param-thornLength" data-i18n="length">Length</label>
+                <input type="range" id="param-thornLength" min="0" max="100" step="1" value="70">
+                <output id="val-thornLength" for="param-thornLength">70</output>
+              </div>
+              <div class="slim-row">
+                <label for="param-thickness" data-i18n="weight">Weight</label>
+                <input type="range" id="param-thickness" min="0" max="100" step="1" value="56">
+                <output id="val-thickness" for="param-thickness">56</output>
+              </div>
+              <div class="slim-row">
+                <label for="param-curvature" data-i18n="curve">Curve</label>
+                <input type="range" id="param-curvature" min="0" max="100" step="1" value="66">
+                <output id="val-curvature" for="param-curvature">66</output>
+              </div>
+              <div class="slim-row">
+                <label for="param-ornaments" data-i18n="ornaments">Ornaments</label>
+                <input type="range" id="param-ornaments" min="0" max="100" step="1" value="68">
+                <output id="val-ornaments" for="param-ornaments">68</output>
+              </div>
+              <div class="slim-row">
+                <label for="param-glow" data-i18n="glow">Glow</label>
+                <input type="range" id="param-glow" min="0" max="100" step="1" value="18">
+                <output id="val-glow" for="param-glow">18</output>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEFAULT MIDDLE: Image & Settings -->
+        <section class="studio-card" data-card="image">
+          <div class="card-head" data-i18n-title="dragCardTip" title="Drag to reorder or dock on the opposite side">
+            <span class="card-drag-grip" data-ico="grip" aria-hidden="true"></span>
+            <button class="card-toggle" data-card-toggle="image" aria-expanded="true">
+              <span data-i18n="cardImage">Image &amp; Export</span>
+            </button>
+            <div class="card-head-actions">
+              <span class="mini-pill-tag" id="img-res-badge">1200×900</span>
+              <button class="card-chev" data-card-toggle="image" aria-label="Toggle Image &amp; Export panel"></button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="select-row">
+              <label for="sel-res-preset" data-i18n="size">Size</label>
+              <select id="sel-res-preset">
+                <option value="1200x900" selected>1200×900 (4:3)</option>
+                <option value="1080x1080">1080×1080 (1:1)</option>
+                <option value="1080x1920">1080×1920 (9:16)</option>
+                <option value="1920x1080">1920×1080 (HD)</option>
+                <option value="2560x1440">2560×1440 (2K)</option>
+                <option value="3840x2160">3840×2160 (4K)</option>
+                <option value="2480x3508">2480×3508 (A4)</option>
+                <option value="custom" data-i18n="resCustom">Custom…</option>
+              </select>
+            </div>
+            <div class="res-custom-row">
+              <input type="number" id="inp-res-w" min="256" max="8192" step="10" value="1200" data-i18n-title="widthPh" aria-label="Width (px)" title="Width (px)">
+              <span class="res-x">×</span>
+              <input type="number" id="inp-res-h" min="256" max="8192" step="10" value="900" data-i18n-title="heightPh" aria-label="Height (px)" title="Height (px)">
+              <button class="mini-btn" id="btn-apply-res" data-i18n="apply" data-i18n-title="applyResTip" title="Apply resolution to canvas">Apply</button>
+            </div>
+
+            <button class="action-btn is-full" id="btn-trace-img" data-i18n="addTrace" data-i18n-title="addTraceTip" title="Add a non-exportable reference image for tracing">+ Add tracing image</button>
+
+            <div class="card-divider"></div>
+
+            <div class="color-modes" role="radiogroup" aria-label="Color scheme">
+              <button class="seg-btn is-active" data-color="default" data-i18n="colorBW">B&amp;W</button>
+              <button class="seg-btn" data-color="stencil" data-i18n="colorStencil">Stencil</button>
+              <button class="seg-btn" data-color="custom" data-i18n="colorCustom">Custom</button>
+            </div>
+            <div class="custom-colors" id="custom-colors" hidden>
+              <label class="swatch-field" for="input-fg">
+                <span data-i18n="lineColor">Line</span>
+                <input type="color" id="input-fg" value="#f6f8fb">
+              </label>
+              <label class="swatch-field" for="input-bg">
+                <span data-i18n="bgColor">Canvas</span>
+                <input type="color" id="input-bg" value="#000000">
+              </label>
+            </div>
+
+            <div class="export-compact-row">
+              <label class="check-row compact" for="chk-transparent" data-i18n-title="transparentTip" title="Transparent background on PNG / SVG export">
+                <input type="checkbox" id="chk-transparent">
+                <span data-i18n="transparent">Transp.</span>
+              </label>
+              <label class="scale-inline" for="sel-png-scale" data-i18n-title="pngScaleTip" title="Final PNG export resolution">
+                <span data-i18n="pngLabel">PNG</span>
+                <select id="sel-png-scale">
+                  <option value="1">1× (1200×900)</option>
+                  <option value="2" selected>2× (2400×1800)</option>
+                  <option value="3">3× (3600×2700)</option>
+                  <option value="4">4× (4800×3600)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEFAULT BOTTOM: Layers -->
+        <section class="studio-card" data-card="layers">
+          <div class="card-head" data-i18n-title="dragCardTip" title="Drag to reorder or dock on the opposite side">
+            <span class="card-drag-grip" data-ico="grip" aria-hidden="true"></span>
+            <button class="card-toggle" data-card-toggle="layers" aria-expanded="true">
+              <span data-i18n="cardLayers">Layers</span>
+            </button>
+            <div class="card-head-actions">
+              <button class="icon-xs" id="btn-layer-add" data-i18n-title="newLayerTip" title="New vector layer" aria-label="New layer"></button>
+              <button class="icon-xs" id="btn-layer-trace" data-i18n-title="traceLayerTip" title="Add tracing image layer" aria-label="Add tracing layer"></button>
+              <button class="card-chev" data-card-toggle="layers" aria-label="Toggle Layers panel"></button>
+            </div>
+          </div>
+          <div class="card-body card-layers-body">
+            <div class="layer-props">
+              <select id="layer-blend" data-i18n-title="blendTip" aria-label="Blend mode" title="Layer blend mode">
+                <option value="source-over" data-i18n="blendNormal">Normal</option>
+                <option value="multiply" data-i18n="blendMultiply">Multiply</option>
+                <option value="screen" data-i18n="blendScreen">Screen</option>
+                <option value="overlay" data-i18n="blendOverlay">Overlay</option>
+                <option value="lighten" data-i18n="blendLighten">Lighten</option>
+                <option value="darken" data-i18n="blendDarken">Darken</option>
+                <option value="difference" data-i18n="blendDifference">Difference</option>
+              </select>
+              <div class="layer-op-wrap">
+                <input type="range" id="layer-opacity" min="0" max="100" step="1" value="100" data-i18n-title="opacityTip" aria-label="Layer opacity">
+                <output id="val-layer-opacity" for="layer-opacity">100%</output>
+              </div>
+            </div>
+
+            <ul class="layer-list" id="layer-list" role="listbox" aria-label="Layers list"></ul>
+
+            <div class="layer-foot-tools">
+              <button class="icon-xs" id="btn-layer-dup" data-i18n-title="dupLayerTip" title="Duplicate active layer" aria-label="Duplicate"></button>
+              <button class="icon-xs" id="btn-layer-merge" data-i18n-title="mergeLayerTip" title="Merge down" aria-label="Merge down"></button>
+              <button class="icon-xs" id="btn-layer-up" data-i18n-title="upLayerTip" title="Move layer up" aria-label="Move up"></button>
+              <button class="icon-xs" id="btn-layer-down" data-i18n-title="downLayerTip" title="Move layer down" aria-label="Move down"></button>
+              <span class="spacer"></span>
+              <button class="icon-xs is-danger" id="btn-layer-del" data-i18n-title="delLayerTip" title="Delete active layer" aria-label="Delete"></button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Bottom Studio Status & Quick Export Bar -->
+    <footer class="statusbar">
+      <div class="status-meta" aria-live="off">
+        <span id="status-tool">Brush</span>
+        <span class="dot">·</span>
+        <span id="status-layer">Layer 1</span>
+        <span class="dot">·</span>
+        <span id="status-res">Canvas 1200×900</span>
+        <span class="dot">·</span>
+        <span id="status-zoom">100%</span>
+        <span class="dot">·</span>
+        <span id="status-perf">—</span>
+      </div>
+      <div class="status-actions">
+        <button class="bar-btn" id="btn-save" data-i18n-title="saveTip" title="Save project (Ctrl+S)">
+          <span data-ico="save"></span><span data-i18n="save">Save</span>
+        </button>
+        <button class="bar-btn" id="btn-open" data-i18n-title="openTip" title="Open project (Ctrl+O)">
+          <span data-ico="open"></span><span data-i18n="open">Open</span>
+        </button>
+        <span class="bar-sep"></span>
+        <button class="bar-btn is-accent" id="btn-quick-png" data-i18n-title="exportPngTip" title="Export PNG at selected resolution">
+          <span data-ico="exportImg"></span><span data-i18n="exportPng">Export PNG</span>
+        </button>
+        <button class="bar-btn" id="btn-quick-svg" data-i18n-title="exportSvgTip" title="Export vector SVG">
+          <span data-ico="exportSvg"></span><span data-i18n="svg">SVG</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Settings Dialog (Language, Theme, Toolbar side, Reset layout) -->
+  <dialog class="studio-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <h2 id="settings-title" data-i18n="settingsTitle">Settings</h2>
+      <button class="icon-xs" id="btn-settings-close" aria-label="Close">×</button>
+    </div>
+    <div class="settings-rows">
+      <label class="settings-row" for="dlg-lang-select">
+        <span data-i18n="settingsLang">Language</span>
+        <select id="dlg-lang-select">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+        </select>
+      </label>
+      <label class="settings-row" for="dlg-theme-select">
+        <span data-i18n="settingsTheme">Theme</span>
+        <select id="dlg-theme-select">
+          <option value="dark" data-i18n="settingsThemeDark">Dark (Default)</option>
+          <option value="light" data-i18n="settingsThemeLight">Light</option>
+        </select>
+      </label>
+      <label class="settings-row" for="dlg-toolside-select">
+        <span data-i18n="settingsToolbar">Toolbar side</span>
+        <select id="dlg-toolside-select">
+          <option value="left" data-i18n="settingsLeft">Left</option>
+          <option value="right" data-i18n="settingsRight">Right</option>
+        </select>
+      </label>
+      <div class="settings-row">
+        <span data-i18n="settingsLayout">Panel layout</span>
+        <button class="action-btn is-full" id="btn-dlg-reset-layout" data-i18n="settingsResetLayout">Reset panels (Layers bottom)</button>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <div class="dialog-credits">
+        <img src="assets/icon.png" width="15" height="15" alt="" aria-hidden="true">
+        <span data-i18n-html="creditsText">THXRN v1.15.0 · Created by <b>gstemmelin</b></span>
+      </div>
+      <button class="action-btn" id="btn-settings-done" data-i18n="close">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Native accessible Help / Shortcuts dialog -->
+  <dialog class="studio-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head">
+      <h2 id="help-title" data-i18n="helpTitle">Shortcuts &amp; Quick Guide</h2>
+      <button class="icon-xs" id="btn-help-close" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-grid">
+      <div><kbd>B</kbd> <span data-i18n="helpB">Freehand brush</span></div>
+      <div><kbd>L</kbd> <span data-i18n="helpL">Straight line</span></div>
+      <div><kbd>C</kbd> <span data-i18n="helpC">2-step curve</span></div>
+      <div><kbd>E</kbd> <span data-i18n="helpE">Stroke eraser</span></div>
+      <div><kbd>T</kbd> / <kbd>Ctrl+T</kbd> <span data-i18n="helpT">Transform layer</span></div>
+      <div><kbd>V</kbd> <span data-i18n="helpV">Vary design &amp; sliders</span></div>
+      <div><kbd>G</kbd> <span data-i18n="helpG">Guide grid</span></div>
+      <div><kbd>H</kbd> <span data-i18n="helpH">Show original sketch</span></div>
+      <div><kbd>Space</kbd> <span data-i18n="helpSpace">Space + drag: Pan view</span></div>
+      <div><kbd>0</kbd> <span data-i18n="helpZoom">Wheel / + - / 0 Zoom</span></div>
+      <div><kbd>Tab</kbd> <span data-i18n="helpTab">Show / hide panels</span></div>
+      <div><kbd>Ctrl+Z</kbd> / <kbd>Y</kbd> <span data-i18n="helpUndo">Undo / Redo</span></div>
+      <div><kbd>Ctrl+S</kbd> / <kbd>O</kbd> <span data-i18n="helpSave">Save / Open</span></div>
+    </div>
+    <p class="dialog-note" data-i18n-html="helpNote">Drag any panel (<b>Style</b>, <b>Image &amp; Export</b>, or <b>Layers</b>) by its <b>⋮⋮</b> header to reorder it or dock it on the opposite side. Use <b>View → Reset panel layout</b> to restore defaults.</p>
+    <div class="dialog-credits is-sep">
+      <img src="assets/icon.png" width="15" height="15" alt="" aria-hidden="true">
+      <span data-i18n-html="creditsText">THXRN v1.15.0 · Created by <b>gstemmelin</b></span>
+    </div>
+  </dialog>
+
+  <script src="src/vendor/clipper.js"></script>
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

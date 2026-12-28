@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#222b3a"/>
+      <stop offset="50%" stop-color="#11141c"/>
+      <stop offset="100%" stop-color="#06070a"/>
+    </radialGradient>
+    <linearGradient id="rimGrad" x1="12%" y1="4%" x2="88%" y2="96%">
+      <stop offset="0%" stop-color="#8ba0be" stop-opacity="0.78"/>
+      <stop offset="35%" stop-color="#283142" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#151923" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#687c9c" stop-opacity="0.62"/>
+    </linearGradient>
+
+    <linearGradient id="chromeMain" x1="18%" y1="8%" x2="82%" y2="94%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="26%" stop-color="#d9e4f3"/>
+      <stop offset="52%" stop-color="#8c9cb5"/>
+      <stop offset="76%" stop-color="#f0f6ff"/>
+      <stop offset="100%" stop-color="#697994"/>
+    </linearGradient>
+    <linearGradient id="chromeArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="52%" stop-color="#adbcd4"/>
+      <stop offset="100%" stop-color="#62718a"/>
+    </linearGradient>
+
+    <radialGradient id="coreHalo" cx="50%" cy="49%" r="36%">
+      <stop offset="0%" stop-color="#b8d5ff" stop-opacity="0.34"/>
+      <stop offset="56%" stop-color="#6a91cc" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded obsidian badge -->
+  <rect x="20" y="20" width="472" height="472" rx="108" fill="url(#bgGlow)"/>
+  <rect x="22" y="22" width="468" height="468" rx="106" fill="none" stroke="url(#rimGrad)" stroke-width="5"/>
+
+  <!-- Soft radial chrome aura -->
+  <circle cx="256" cy="252" r="192" fill="url(#coreHalo)"/>
+
+  <!-- Subtle architectural crosshairs mirroring VEXIL canvas -->
+  <g stroke="#7fa2d4" stroke-opacity="0.16" stroke-width="2">
+    <line x1="256" y1="54" x2="256" y2="458"/>
+    <line x1="54" y1="256" x2="458" y2="256"/>
+  </g>
+
+  <!-- Outer razor-tapered orbital crescent arcs (Silk Web / Eclipse DNA) -->
+  <g fill="url(#chromeArc)" opacity="0.94">
+    <path d="M 102 152 C 122 80, 192 64, 232 94 C 190 78, 134 98, 114 162 C 102 202, 114 234, 146 254 C 104 236, 88 198, 102 152 Z"/>
+    <path d="M 410 152 C 390 80, 320 64, 280 94 C 322 78, 378 98, 398 162 C 410 202, 398 234, 366 254 C 408 236, 424 198, 410 152 Z"/>
+    <!-- Lower subtle embracing crescent needles -->
+    <path d="M 116 364 C 148 410, 200 426, 232 414 C 192 418, 150 398, 126 356 C 118 342, 114 330, 110 318 C 106 336, 108 352, 116 364 Z"/>
+    <path d="M 396 364 C 364 410, 312 426, 280 414 C 320 418, 362 398, 386 356 C 394 342, 398 330, 402 318 C 406 336, 404 352, 396 364 Z"/>
+  </g>
+
+  <!-- Primary unified VEXIL chrome sigil crest (all horns flow tangentially from spine, pierced diamond eye) -->
+  <g fill="url(#chromeMain)" fill-rule="evenodd">
+    <path d="
+      M 256 58
+      C 264 132, 276 178, 304 214
+      C 334 196, 368 168, 394 128
+      C 386 184, 358 228, 314 250
+      C 358 264, 398 292, 422 338
+      C 378 308, 336 286, 294 282
+      C 308 318, 332 356, 360 394
+      C 326 366, 296 336, 276 296
+      C 268 342, 262 392, 256 456
+      C 250 392, 244 342, 236 296
+      C 216 336, 186 366, 152 394
+      C 180 356, 204 318, 218 282
+      C 176 286, 134 308, 90 338
+      C 114 292, 154 264, 198 250
+      C 154 228, 126 184, 118 128
+      C 144 168, 178 196, 208 214
+      C 236 178, 248 132, 256 58 Z
+      M 256 174
+      C 270 206, 282 228, 300 248
+      C 282 268, 270 288, 256 320
+      C 242 288, 230 268, 212 248
+      C 230 228, 242 206, 256 174 Z
+    "/>
+  </g>
+
+  <!-- Crisp floating 4-point star glint inside the hollow eye -->
+  <path d="M 256 216 L 263 241 L 288 248 L 263 255 L 256 280 L 249 255 L 224 248 L 249 241 Z" fill="#ffffff"/>
+</svg>

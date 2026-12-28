@@ -1,0 +1,60 @@
+{
+  "name": "thxrn",
+  "productName": "THXRN",
+  "version": "1.15.0",
+  "description": "THXRN — Procedural vector studio for transforming sketches into cybersigilism and neotribal art offline.",
+  "author": "gstemmelin",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:style4": "node scripts/render-preview.mjs",
+    "build:icon": "electron scripts/build-icon.cjs",
+    "dist:portable": "electron-builder --win portable",
+    "dist:installer": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "clipper-lib": "^6.4.2"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.thxrn.studio",
+    "productName": "THXRN",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "index.html",
+      "node_modules/clipper-lib/**/*",
+      "package.json"
+    ],
+    "afterPack": "scripts/after-pack.cjs",
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "THXRN.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "THXRN-Setup.exe"
+    }
+  }
+}
