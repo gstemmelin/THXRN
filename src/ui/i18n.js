@@ -79,6 +79,8 @@ export const STRINGS = {
     tipThemeDark: 'Switch to light theme',
     tipThemeLight: 'Switch to dark theme',
     tipSettings: 'Settings (Language & Preferences)',
+    tipPanels: 'Show / hide panels',
+    drawerTitle: 'Panels',
 
     // Symmetry labels
     symNoneShort: 'None',
@@ -343,6 +345,8 @@ export const STRINGS = {
     tipThemeDark: 'Cambiar a interfaz blanca (modo claro)',
     tipThemeLight: 'Cambiar a interfaz negra (modo oscuro)',
     tipSettings: 'Ajustes (Idioma y preferencias)',
+    tipPanels: 'Mostrar / ocultar paneles',
+    drawerTitle: 'Paneles',
 
     symNoneShort: 'No',
     symNone: 'Sin simetría',

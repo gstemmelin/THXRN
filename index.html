@@ -2,11 +2,18 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="THXRN — Procedural vector studio for transforming sketches into cybersigilism and neotribal art right in your browser. Zero AI, pure procedural geometry.">
+  <meta name="theme-color" content="#17191e" id="meta-theme-color">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="THXRN — Procedural Cybersigilism Vector Studio">
+  <meta property="og:description" content="Draw a line, curve, or freehand sketch and transform it in real time into razor-sharp cybersigilism and neotribal vector art. Pure geometry, zero AI.">
+  <meta property="og:image" content="https://gstemmelin.github.io/THXRN/docs/assets/hero-banner.png">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
   <title>THXRN v1.15</title>
   <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="src/styles/app.css">
 </head>
 <body>
@@ -18,6 +25,7 @@
         <span id="win-title">THXRN v1.15 · untitled.sigil</span>
       </div>
       <div class="titlebar-actions">
+        <button class="chrome-icon-btn drawer-open-btn" id="btn-drawer-toggle" data-i18n-title="tipPanels" title="Show panels" aria-label="Panels" aria-controls="mobile-panels-dialog" aria-expanded="false"></button>
         <button class="chrome-icon-btn" id="btn-settings" data-i18n-title="tipSettings" title="Settings (Language &amp; Preferences)" aria-label="Settings"></button>
         <button class="chrome-icon-btn" id="btn-theme-toggle" title="Switch to light theme" aria-label="Toggle theme"></button>
       </div>
@@ -28,7 +36,7 @@
       <div class="menu-wrap">
         <button class="menu-trigger" data-menu="file" data-i18n="menuFile" aria-haspopup="menu" aria-expanded="false">File</button>
         <div class="menu-popup" role="menu" data-popup="file" hidden>
-          <button role="menuitem" data-action="new"><span data-i18n="actNew">New project</span><kbd>Ctrl+N</kbd></button>
+          <button role="menuitem" data-action="new"><span data-i18n="actNew">New project</span><kbd id="kbd-new">Ctrl+N</kbd></button>
           <button role="menuitem" data-action="open"><span data-i18n="actOpen">Open project…</span><kbd>Ctrl+O</kbd></button>
           <button role="menuitem" data-action="save"><span data-i18n="actSave">Save</span><kbd>Ctrl+S</kbd></button>
           <button role="menuitem" data-action="save-as"><span data-i18n="actSaveAs">Save as…</span><kbd>Ctrl+Shift+S</kbd></button>
@@ -45,7 +53,7 @@
           <button role="menuitem" data-action="redo"><span data-i18n="actRedo">Redo</span><kbd>Ctrl+Y</kbd></button>
           <div class="menu-sep"></div>
           <button role="menuitem" data-action="vary"><span data-i18n="actVary">Vary design</span><kbd>V</kbd></button>
-          <button role="menuitem" data-action="transform"><span data-i18n="actTransform">Transform layer</span><kbd>T</kbd></button>
+          <button role="menuitem" data-action="transform"><span data-i18n="actTransform">Transform layer</span><kbd id="kbd-transform">T</kbd></button>
           <div class="menu-sep"></div>
           <button role="menuitem" data-action="clear-layer"><span data-i18n="actClearLayer">Clear active layer</span></button>
           <div class="menu-sep"></div>
@@ -445,26 +453,26 @@
         <span id="status-tool">Brush</span>
         <span class="dot">·</span>
         <span id="status-layer">Layer 1</span>
-        <span class="dot">·</span>
+        <span class="dot dot-desktop">·</span>
         <span id="status-res">Canvas 1200×900</span>
         <span class="dot">·</span>
         <span id="status-zoom">100%</span>
-        <span class="dot">·</span>
+        <span class="dot dot-desktop">·</span>
         <span id="status-perf">—</span>
       </div>
       <div class="status-actions">
         <button class="bar-btn" id="btn-save" data-i18n-title="saveTip" title="Save project (Ctrl+S)">
-          <span data-ico="save"></span><span data-i18n="save">Save</span>
+          <span data-ico="save"></span><span class="btn-lbl-compact-hide" data-i18n="save">Save</span>
         </button>
         <button class="bar-btn" id="btn-open" data-i18n-title="openTip" title="Open project (Ctrl+O)">
-          <span data-ico="open"></span><span data-i18n="open">Open</span>
+          <span data-ico="open"></span><span class="btn-lbl-compact-hide" data-i18n="open">Open</span>
         </button>
         <span class="bar-sep"></span>
         <button class="bar-btn is-accent" id="btn-quick-png" data-i18n-title="exportPngTip" title="Export PNG at selected resolution">
           <span data-ico="exportImg"></span><span data-i18n="exportPng">Export PNG</span>
         </button>
         <button class="bar-btn" id="btn-quick-svg" data-i18n-title="exportSvgTip" title="Export vector SVG">
-          <span data-ico="exportSvg"></span><span data-i18n="svg">SVG</span>
+          <span data-ico="exportSvg"></span><span class="btn-lbl-compact-hide" data-i18n="svg">SVG</span>
         </button>
       </div>
     </footer>
@@ -523,7 +531,7 @@
       <div><kbd>L</kbd> <span data-i18n="helpL">Straight line</span></div>
       <div><kbd>C</kbd> <span data-i18n="helpC">2-step curve</span></div>
       <div><kbd>E</kbd> <span data-i18n="helpE">Stroke eraser</span></div>
-      <div><kbd>T</kbd> / <kbd>Ctrl+T</kbd> <span data-i18n="helpT">Transform layer</span></div>
+      <div><kbd id="help-kbd-t">T</kbd> <span data-i18n="helpT">Transform layer</span></div>
       <div><kbd>V</kbd> <span data-i18n="helpV">Vary design &amp; sliders</span></div>
       <div><kbd>G</kbd> <span data-i18n="helpG">Guide grid</span></div>
       <div><kbd>H</kbd> <span data-i18n="helpH">Show original sketch</span></div>
@@ -537,6 +545,19 @@
     <div class="dialog-credits is-sep">
       <img src="assets/icon.png" width="15" height="15" alt="" aria-hidden="true">
       <span data-i18n-html="creditsText">THXRN v1.15.0 · Created by <b>gstemmelin</b></span>
+    </div>
+  </dialog>
+
+  <!-- Mobile / Tablet slide-in Panels Drawer (reuses live .studio-card nodes when viewport <= 960px) -->
+  <dialog class="Drawer" id="mobile-panels-dialog" aria-label="Studio panels">
+    <div class="Drawer-scroller" id="mobile-panels-scroller">
+      <div class="Drawer-sheet" id="mobile-panels-sheet">
+        <div class="Drawer-head">
+          <h2 data-i18n="drawerTitle">Panels</h2>
+          <button class="icon-xs Drawer-close" id="btn-drawer-close" data-i18n-title="close" title="Close" aria-label="Close" autofocus>×</button>
+        </div>
+        <div class="Drawer-body" id="mobile-panels-body"></div>
+      </div>
     </div>
   </dialog>
 

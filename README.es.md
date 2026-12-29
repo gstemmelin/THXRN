@@ -9,17 +9,21 @@
 <br />
 
 ![Versión](https://img.shields.io/badge/versi%C3%B3n-1.15.0-f6f8fb?style=flat-square&labelColor=0d1016)
-![Plataforma](https://img.shields.io/badge/plataforma-Windows%20x64-94a3b8?style=flat-square&labelColor=0d1016)
+![Plataforma](https://img.shields.io/badge/plataforma-Web%20%2B%20Windows%20x64-94a3b8?style=flat-square&labelColor=0d1016)
 ![Motor](https://img.shields.io/badge/motor-Geometr%C3%ADa%20Procedural%20%7C%20Sin%20IA-38bdf8?style=flat-square&labelColor=0d1016)
-![Offline](https://img.shields.io/badge/conexi%C3%B3n-100%25%20Offline-cbd5e1?style=flat-square&labelColor=0d1016)
+![Offline](https://img.shields.io/badge/red-100%25%20Local%20%7C%20Sin%20Backend-cbd5e1?style=flat-square&labelColor=0d1016)
 ![Idiomas](https://img.shields.io/badge/UI-EN%20%2F%20ES-e2e8f0?style=flat-square&labelColor=0d1016)
 
 <p>
   <strong>Dibujá una línea, una curva o un boceto simple — THXRN lo transforma en tiempo real en arte vectorial estilo cybersigilism y neotribal.</strong><br />
-  Geometría procedural pura y operaciones booleanas. Sin internet, sin cuentas y sin APIs de IA.
+  Geometría procedural pura y operaciones booleanas. Sin cuentas, sin backend y sin APIs de IA.
 </p>
 
-[Demo](#demo) · [Estilos](#5-estilos-procedurales) · [Cómo funciona](#cómo-funciona) · [Interfaz](#interfaz) · [Funciones](#funciones) · [Cómo ejecutarlo](#cómo-ejecutarlo) · [Atajos](#atajos-de-teclado)
+<p>
+  <a href="https://gstemmelin.github.io/THXRN/"><img src="https://img.shields.io/badge/Abrir_Web_App-gstemmelin.github.io%2FTHXRN-f6f8fb?style=for-the-badge&labelColor=0d1016" alt="Abrir THXRN Web App" /></a>
+</p>
+
+[App Web](https://gstemmelin.github.io/THXRN/) · [Demo](#demo) · [Estilos](#5-estilos-procedurales) · [Cómo funciona](#cómo-funciona) · [Interfaz](#interfaz) · [Funciones](#funciones) · [Cómo ejecutarlo](#cómo-ejecutarlo) · [Atajos](#atajos-de-teclado)
 
 </div>
 
@@ -142,7 +146,11 @@ Diseñada para darle todo el protagonismo al lienzo: tema **oscuro** (predetermi
 <a id="cómo-ejecutarlo"></a>
 ## ◆ Cómo ejecutarlo
 
-### Abrir el `.exe` portable *(sin saber programar)*
+### Usarla desde el navegador *(PC, tablet y celular)*
+
+Abrí **[https://gstemmelin.github.io/THXRN/](https://gstemmelin.github.io/THXRN/)** — todo corre 100% en tu navegador sin subir archivos, con interfaz adaptada a pantallas táctiles (cajón deslizable de Paneles y zoom con pellizco) y aviso antes de cerrar si tenés cambios sin guardar.
+
+### Abrir el `.exe` portable *(Windows, sin saber programar)*
 
 1. Descargá **`THXRN.exe`** desde **GitHub Releases** (o abrí tu carpeta local `release/` después de ejecutar `npm run dist:portable`).
 2. Hacé doble clic en **`THXRN.exe`** (~79 MB, no requiere instalación ni internet).
@@ -176,10 +184,10 @@ npx electron scripts/capture-readme-assets.cjs
 | `L` | Línea recta | `G` | Mostrar/ocultar cuadrícula |
 | `C` | Curva en 2 pasos | `H` | Ver/ocultar boceto original |
 | `E` | Borrador de trazos | `Tab` | Mostrar/ocultar paneles |
-| `T` / `Ctrl+T` | Transformar capa activa | `Espacio + Arrastrar` | Desplazar lienzo |
+| `T` / `Ctrl+T` *(Escritorio)* | Transformar capa activa | `Espacio + Arrastrar` | Desplazar lienzo |
 | `Clic derecho` *(Mover)* | Menú contextual de transformación | `Rueda` / `+` `-` / `0` | Zoom / Encajar lienzo |
 | `Ctrl+Z` / `Ctrl+Y` | Deshacer / Rehacer | `Esc` | Cerrar menú / cancelar curva / salir de Mover |
-| `Ctrl+N` / `Ctrl+O` | Nuevo / Abrir `.sigil` | `Ctrl+S` / `Ctrl+Shift+S` | Guardar / Guardar como… |
+| `Alt+N` *(Web)* / `Ctrl+N` *(Escritorio)* | Nuevo proyecto | `Ctrl+S` / `Ctrl+O` | Guardar / Abrir `.sigil` |
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%" /></p>
 

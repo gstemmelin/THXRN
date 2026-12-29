@@ -9,17 +9,21 @@
 <br />
 
 ![Version](https://img.shields.io/badge/version-1.15.0-f6f8fb?style=flat-square&labelColor=0d1016)
-![Platform](https://img.shields.io/badge/platform-Windows%20x64-94a3b8?style=flat-square&labelColor=0d1016)
+![Platform](https://img.shields.io/badge/platform-Web%20%2B%20Windows%20x64-94a3b8?style=flat-square&labelColor=0d1016)
 ![Engine](https://img.shields.io/badge/engine-Procedural%20Vector%20%7C%20Zero%20AI-38bdf8?style=flat-square&labelColor=0d1016)
-![Offline](https://img.shields.io/badge/network-100%25%20Offline-cbd5e1?style=flat-square&labelColor=0d1016)
+![Offline](https://img.shields.io/badge/network-100%25%20Local%20%7C%20No%20Backend-cbd5e1?style=flat-square&labelColor=0d1016)
 ![Languages](https://img.shields.io/badge/UI-EN%20%2F%20ES-e2e8f0?style=flat-square&labelColor=0d1016)
 
 <p>
   <strong>Draw a simple line, curve, or freehand sketch — THXRN transforms it in real time into razor-sharp cybersigilism &amp; neotribal vector art.</strong><br />
-  Powered by pure procedural geometry and boolean path math. No internet, no accounts, no AI APIs.
+  Powered by pure procedural geometry and boolean path math. No accounts, no backend, no AI APIs.
 </p>
 
-[Demo](#demo) · [Styles](#5-procedural-styles) · [How It Works](#how-it-works) · [Interface](#interface) · [Features](#features) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts)
+<p>
+  <a href="https://gstemmelin.github.io/THXRN/"><img src="https://img.shields.io/badge/Open_Web_App-gstemmelin.github.io%2FTHXRN-f6f8fb?style=for-the-badge&labelColor=0d1016" alt="Open THXRN Web App" /></a>
+</p>
+
+[Live Web App](https://gstemmelin.github.io/THXRN/) · [Demo](#demo) · [Styles](#5-procedural-styles) · [How It Works](#how-it-works) · [Interface](#interface) · [Features](#features) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts)
 
 </div>
 
@@ -139,7 +143,11 @@ Designed to keep the canvas front and center with **Dark** (default) and **Light
 <a id="quick-start"></a>
 ## ◆ Quick Start
 
-### Run the Portable App *(no coding required)*
+### Use it in the Browser *(desktop, tablet & phone)*
+
+Open **[https://gstemmelin.github.io/THXRN/](https://gstemmelin.github.io/THXRN/)** — everything runs 100% locally inside your browser with zero uploads, responsive touch layout (slide-in Panels drawer &amp; pinch-to-zoom), and unsaved-changes warnings.
+
+### Run the Portable App *(Windows desktop, no coding required)*
 
 1. Download **`THXRN.exe`** from **GitHub Releases** (or open your local `release/` folder after running `npm run dist:portable`).
 2. Double-click **`THXRN.exe`** (~79 MB, self-contained Windows x64 portable executable).
@@ -174,10 +182,10 @@ npx electron scripts/capture-readme-assets.cjs
 | `L` | Straight line | `G` | Toggle guide grid |
 | `C` | 2-step curve | `H` | Show/hide original sketch |
 | `E` | Stroke eraser | `Tab` | Show/hide floating panels |
-| `T` / `Ctrl+T` | Transform active layer | `Space + Drag` | Pan canvas |
+| `T` / `Ctrl+T` *(Desktop)* | Transform active layer | `Space + Drag` | Pan canvas |
 | `Right-click` *(Move)* | Photoshop-style Transform menu | `Wheel` / `+` `-` / `0` | Zoom / Fit canvas |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / Redo | `Esc` | Close menu / cancel curve / exit Move |
-| `Ctrl+N` / `Ctrl+O` | New / Open `.sigil` project | `Ctrl+S` / `Ctrl+Shift+S` | Save / Save as… |
+| `Alt+N` *(Web)* / `Ctrl+N` *(Desktop)* | New project | `Ctrl+S` / `Ctrl+O` | Save / Open `.sigil` |
 
 <p align="center"><img src="docs/assets/divider.svg" alt="" width="100%" /></p>
 
